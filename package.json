@@ -13,6 +13,9 @@
     "@astrojs/mdx": "^0.19.7",
     "@astrojs/rss": "^2.4.4",
     "@astrojs/sitemap": "^2.0.2",
-    "astro": "^2.10.14"
+    "astro": "^2.10.14",
+    "open-props": "^1.5.15",
+    "postcss": "^8.4.28",
+    "postcss-jit-props": "^1.0.13"
   }
 }

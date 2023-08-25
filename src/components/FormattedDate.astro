@@ -1,17 +1,31 @@
 ---
 interface Props {
-	date: Date;
+	date: Date | string;
 }
 
-const { date } = Astro.props;
+const { date: rawDate } = Astro.props;
+let date: Date;
+if (rawDate instanceof Date) {
+	date = rawDate;
+} else {
+	try {
+		date = new Date(rawDate);
+		if (isNaN(date.getTime())) {
+			throw new Error("Invalid date");
+		}
+	} catch (error) {
+		console.error("FormattedDate component received an invalid date:", rawDate);
+		date = new Date(); // Default to current date if there's an error
+	}
+}
 ---
 
 <time datetime={date.toISOString()}>
 	{
-		date.toLocaleDateString('en-us', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
+		date.toLocaleDateString("en-us", {
+			year: "numeric",
+			month: "short",
+			day: "numeric",
 		})
 	}
 </time>
