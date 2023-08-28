@@ -1,0 +1,11 @@
+---
+import Tag from "../../Tag.astro";
+import { getAllTags } from "../../../fetchPosts";
+
+export async function getStaticPaths() {
+	const tags = await getAllTags();
+	return tags.map((tag) => ({ params: { tag } }));
+}
+---
+
+<Tag />

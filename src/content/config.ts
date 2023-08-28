@@ -16,6 +16,8 @@ const blog = defineCollection({
 			.transform((str) => (str ? new Date(str) : undefined)),
 		heroImage: z.string().optional(),
 		number: z.number(),
+		tags: z.array(z.string()).optional(),
+		url: z.string().optional(),
 	}),
 });
 
