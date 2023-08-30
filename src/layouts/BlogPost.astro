@@ -5,60 +5,33 @@ import FormattedDate from "../components/FormattedDate.astro";
 
 type Props = CollectionEntry<"blog">["data"];
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, number, pubDate, updatedDate, heroImage, url, description } =
+	Astro.props;
 ---
 
-<!-- <html lang='en'>
-	<head>
-		<BaseHead title={title} description={description} />
-	</head>
-
-	<body>
-		<Header />
-		<main>
-			<article>
-				
-				<div class='prose'>
-					<div class='title'>
-						<div class='date'>
-							<FormattedDate date={pubDate} />
-							{
-								updatedDate && (
-									<div class='last-updated-on'>
-										Last updated on{" "}
-										<FormattedDate date={updatedDate} />
-									</div>
-								)
-							}
-						</div>
-						<h1>{title}</h1>
-						<hr />
-					</div>
-					<slot />
-				</div>
-			</article>
-		</main>
-		<Footer />
-	</body>
-</html> -->
 <BaseLayout>
+	<h1 class='blogpost-title'>{title}</h1>
+
+	<div class='content'>
+		<p class='description'>{description}</p>
+	</div>
+
+	<div class='blogpost-details'>
+		<p class='number'>{number}</p>
+		<a href={`${url}`}>
+			<img src='./img/link.svg' alt='link-to-site' />
+		</a>
+	</div>
+
 	<div class='hero-image'>
 		{heroImage && <img src={heroImage} alt='' />}
 	</div>
 
-	<div class='title'>
-		<div class='date'>
-			<FormattedDate date={pubDate} />
-			{
-				updatedDate && (
-					<div class='last-updated-on'>
-						Last updated on <FormattedDate date={updatedDate} />
-					</div>
-				)
-			}
-		</div>
-		<h1>{title}</h1>
-
+	<div class='content'>
 		<slot />
+	</div>
+
+	<div class='date'>
+		<p>Reviewed on: <FormattedDate date={pubDate} /></p>
 	</div>
 </BaseLayout>
