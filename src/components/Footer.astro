@@ -3,18 +3,20 @@ const today = new Date();
 import FooterLink from "./FooterLink.astro";
 ---
 
-<footer>
-	&copy; {today.getFullYear()} Love this Web.site. All rights reserved.
-	<p>
-		A simple website made unnecessarily complicated by <a
-			class='lucheto'
-			href='https://lucheto.com'>Lucheto</a
-		>
-	</p>
-	<div class='cta'>
-		<div class='internal-links'>
-			<FooterLink href='/'>Home</FooterLink>
-			<FooterLink href='/about'>About</FooterLink>
+<div class='wrapper'>
+	<footer>
+		&copy; {today.getFullYear()} Love this Web.site. All rights reserved.
+		<p>
+			A simple website made unnecessarily complicated by <a
+				class='lucheto'
+				href='https://lucheto.com'>Lucheto</a
+			>
+		</p>
+		<div class='cta'>
+			<div class='internal-links'>
+				<FooterLink href='/'>Home</FooterLink>
+				<!-- <FooterLink href='/about'>About</FooterLink> -->
+			</div>
 		</div>
-	</div>
-</footer>
+	</footer>
+</div>

@@ -125,6 +125,10 @@ section.index {
 	gap: var(--size-4);
 }
 
+.internal-links a {
+	margin: 0 var(--size-2) 0 0;
+}
+
 .preview {
 	width: 100%;
 	aspect-ratio: var(--ratio-widescreen);
