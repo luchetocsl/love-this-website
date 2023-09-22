@@ -18,7 +18,7 @@ But aesthetics can only get you so far. This is a well-thought-out site.
 
 Endless’s website works because it is easy to follow.
 
-I’m sure there is a psychological term for it, but I don’t know. Anyway, what “forces us” to read the content is curiosity. It is hard to resist an open chat.
+I’m sure there is a psychological term for it, but I don’t know. Anyway, CURIOSITY “forces us” to read the content. It is hard to resist an open chat.
 
 There are only three interactive elements:
 

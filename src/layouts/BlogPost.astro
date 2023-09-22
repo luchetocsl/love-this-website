@@ -24,7 +24,7 @@ const { title, number, pubDate, updatedDate, heroImage, url, description } =
 	</div>
 
 	<div class='hero-image'>
-		{heroImage && <img src={heroImage} alt='' />}
+		{heroImage && <img transition:name='hero' src={heroImage} alt='' />}
 	</div>
 
 	<div class='content'>
@@ -35,3 +35,24 @@ const { title, number, pubDate, updatedDate, heroImage, url, description } =
 		<p>Reviewed on: <FormattedDate date={pubDate} /></p>
 	</div>
 </BaseLayout>
+
+<style>
+	.content img {
+		width: 130%;
+		border-radius: var(--radius-2);
+		margin: var(--size-6);
+		margin-left: -15%;
+		box-shadow: var(--shadow-3);
+	}
+
+	.content img.original {
+		width: auto;
+		border-radius: var(--radius-2);
+
+		margin: auto;
+		display: block;
+		margin: var(--size-6);
+		margin-left: 0;
+		box-shadow: var(--shadow-3);
+	}
+</style>

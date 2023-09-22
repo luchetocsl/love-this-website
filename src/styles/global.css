@@ -14,7 +14,7 @@
 		/* Modern Browsers */ url("/fonts/SwedenSansBook.otf")
 			format("opentype"); /* Safari, Android, iOS */
 	font-style: normal;
-	font-weight: normal;
+	font-weight: 400;
 	text-rendering: optimizeLegibility;
 }
 
@@ -24,7 +24,7 @@
 		/* Modern Browsers */ url("/fonts/SwedenSansRegular.otf")
 			format("opentype"); /* Safari, Android, iOS */
 	font-style: normal;
-	font-weight: normal;
+	font-weight: 500;
 	text-rendering: optimizeLegibility;
 }
 
@@ -34,7 +34,7 @@
 		/* Modern Browsers */ url("/fonts/SwedenSansSemiBold.otf")
 			format("opentype"); /* Safari, Android, iOS */
 	font-style: normal;
-	font-weight: bold;
+	font-weight: 600;
 	text-rendering: optimizeLegibility;
 	font-size: 14px;
 }
@@ -49,6 +49,7 @@ body {
 	font-size: var(--font-size-1);
 	color: var(--stone-10);
 	font-family: "SwedenSans";
+	font-weight: 400;
 	line-height: var(--font-lineheight-3);
 }
 
@@ -190,18 +191,17 @@ section.index {
 .content img {
 	width: 130%;
 	border-radius: var(--radius-2);
+	margin: var(--size-8);
 	margin-left: -15%;
-	margin-bottom: var(--size-4);
 	box-shadow: var(--shadow-3);
 }
 
 .content img.original {
 	width: auto;
 	border-radius: var(--radius-2);
-	margin-left: 0;
-	margin: auto;
+
 	display: block;
-	margin-bottom: var(--size-4);
+	margin: var(--size-8) auto;
 	box-shadow: var(--shadow-3);
 }
 
