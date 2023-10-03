@@ -4,7 +4,7 @@ description: "Endless Design is a subscription-based design agency"
 pubDate: "Sept 21, 2023"
 heroImage: "img/endless-home.png"
 number: 1
-tags: ["mininal", "monochrome"]
+tags: ["minimal", "monochrome"]
 url: "https://endless.design/"
 ---
 

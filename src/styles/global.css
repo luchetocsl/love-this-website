@@ -198,6 +198,7 @@ section.index {
 
 .content img.original {
 	width: auto;
+	max-width: 100%;
 	border-radius: var(--radius-2);
 
 	display: block;
