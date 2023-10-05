@@ -194,6 +194,7 @@ section.index {
 	margin: var(--size-8);
 	margin-left: -15%;
 	box-shadow: var(--shadow-3);
+	height: auto;
 }
 
 .content img.original {
