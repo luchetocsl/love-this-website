@@ -7,6 +7,7 @@ export default config({
 		repo: {
 			owner: "luchetocsl",
 			name: "love-this-website",
+			// gitignore aqui cuando pueda
 		},
 	},
 	collections: {
