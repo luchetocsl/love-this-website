@@ -4,10 +4,6 @@ import { config, fields, collection } from "@keystatic/core";
 export default config({
 	storage: {
 		kind: "github",
-		repo: {
-			owner: REPO_OWNER,
-			name: REPO_NAME,
-		},
 	},
 	collections: {
 		posts: collection({
