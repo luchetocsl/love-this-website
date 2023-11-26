@@ -5,8 +5,8 @@ export default config({
 	storage: {
 		kind: "github",
 		repo: {
-			owner: luchetocsl,
-			name: love - this - website,
+			owner: "luchetocsl",
+			name: "love-this-website",
 		},
 	},
 	collections: {
