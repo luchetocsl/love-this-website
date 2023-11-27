@@ -3,11 +3,10 @@ import { config, fields, collection } from "@keystatic/core";
 
 export default config({
 	storage: {
-		kind: "github",
-		repo: {
-			owner: "luchetocsl",
-			name: "love-this-website",
-		},
+		kind: "cloud",
+	},
+	cloud: {
+		project: "lucheto/love-this-website",
 	},
 	collections: {
 		posts: collection({
