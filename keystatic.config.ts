@@ -24,7 +24,17 @@ export default config({
 					formatting: true,
 					dividers: true,
 					links: true,
-					images: true,
+					images: {
+						directory: "src/content/blog/_images",
+						publicPath: "/src/content/blog/_images/",
+						schema: {
+							title: fields.text({
+								label: "Caption",
+								description:
+									"The text to display under the image in a caption.",
+							}),
+						},
+					},
 				}),
 				description: fields.text({
 					label: "Description",
@@ -38,7 +48,7 @@ export default config({
 					label: "Hero Image",
 					description: "The hero image of the post",
 					directory: "public/img/",
-					publicPath: "/images/",
+					publicPath: "/img/",
 				}),
 				url: fields.url({
 					label: "URL",
