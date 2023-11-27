@@ -3,12 +3,12 @@ import { config, fields, collection } from "@keystatic/core";
 
 export default config({
 	storage: {
-		kind: "github",
-		repo: {
-			owner: "luchetocsl",
-			name: "love-this-website",
-			// gitignore aqui cuando pueda
-		},
+		kind: "local",
+		// repo: {
+		// 	owner: "luchetocsl",
+		// 	name: "love-this-website",
+		// 	// gitignore aqui cuando pueda
+		// },
 	},
 	collections: {
 		posts: collection({
@@ -37,7 +37,7 @@ export default config({
 				heroImage: fields.image({
 					label: "Hero Image",
 					description: "The hero image of the post",
-					directory: "public/images/",
+					directory: "public/img/",
 					publicPath: "/images/",
 				}),
 				url: fields.url({
