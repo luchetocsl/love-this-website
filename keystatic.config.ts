@@ -59,7 +59,7 @@ export default config({
 				}),
 				number: fields.integer({
 					label: "number",
-					description: "he number of the post",
+					description: "The number of the post",
 					validation: {
 						min: 0,
 					},
