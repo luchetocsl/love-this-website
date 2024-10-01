@@ -2,12 +2,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
-const posts = (await getCollection("blog")).sort(
-	(a, b) => b.data.number - a.data.number
-);
+const allPosts = await getCollection("blog");
+const sortedPosts = allPosts.sort((a, b) => b.data.number - a.data.number);
+
+// Get unique tags from all posts
+const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))];
 ---
 
 <BaseLayout>
+	<!-- Site Summary -->
 	<div class='site-summary'>
 		<h2>
 			This is a collection of websites I believe are doing their job and
@@ -21,16 +24,28 @@ const posts = (await getCollection("blog")).sort(
 		>
 	</div>
 
-	<section class='index'>
+	<!-- Tag Filter -->
+	<div class='tag-filter'>
+		<a href='/' class='tag-link' data-tag=''>All</a>
 		{
-			posts.map((post) => (
-				<div class='post'>
+			allTags.map((tag) => (
+				<a href={`/?tag=${tag}`} class='tag-link' data-tag={tag}>
+					{tag}
+				</a>
+			))
+		}
+	</div>
+
+	<!-- Post Section -->
+	<section class='index' id='posts-container'>
+		{
+			sortedPosts.map((post) => (
+				<div class='post' data-tags={post.data.tags?.join(",")}>
 					<a href={`/blog/${post.slug}/`}>
 						<img
 							class='preview'
 							src={post.data.heroImage}
 							alt={`${post.data.title}`}
-							transition:name={`${post.data.title}`}
 						/>
 						<div class='main-details'>
 							<h4 class='title'>{post.data.title}</h4>
@@ -47,8 +62,57 @@ const posts = (await getCollection("blog")).sort(
 			))
 		}
 	</section>
+
+	<!-- JavaScript for Filtering -->
+
+	<script>
+		function filterPosts(tag) {
+			const posts = document.querySelectorAll(".post");
+			posts.forEach((post) => {
+				const postTags =
+					post.dataset.tags?.split(",").map((t) => t.trim()) || [];
+				if (!tag || postTags.includes(tag.trim())) {
+					post.classList.remove("hidden"); // Show the post
+				} else {
+					post.classList.add("hidden"); // Hide the post
+				}
+			});
+
+			// Update active class on tag links
+			document.querySelectorAll(".tag-link").forEach((link) => {
+				if (link.dataset.tag === tag.trim()) {
+					link.classList.add("active");
+				} else {
+					link.classList.remove("active");
+				}
+			});
+		}
+
+		// Initial filter based on URL
+		const urlParams = new URLSearchParams(window.location.search);
+		const initialTag = urlParams.get("tag") || "";
+		filterPosts(initialTag);
+
+		// Add click event listeners to tag links
+		document.querySelectorAll(".tag-link").forEach((link) => {
+			link.addEventListener("click", (e) => {
+				e.preventDefault();
+				const tag = e.currentTarget.dataset.tag;
+				history.pushState(null, "", tag ? `?tag=${tag}` : "/");
+				filterPosts(tag);
+			});
+		});
+
+		// Handle browser back/forward
+		window.addEventListener("popstate", () => {
+			const urlParams = new URLSearchParams(window.location.search);
+			const tag = urlParams.get("tag") || "";
+			filterPosts(tag);
+		});
+	</script>
 </BaseLayout>
 
+<!-- CSS for Tag Filtering -->
 <style>
 	.site-summary {
 		margin-bottom: var(--size-10);
@@ -94,5 +158,31 @@ const posts = (await getCollection("blog")).sort(
 		section.index {
 			grid-template-columns: repeat(1, minmax(0, 1fr));
 		}
+	}
+
+	.tag-filter {
+		display: flex;
+		gap: var(--size-2);
+		margin-bottom: var(--size-4);
+		flex-wrap: wrap;
+	}
+
+	.tag-filter a {
+		padding: var(--size-1) var(--size-2);
+		border-radius: var(--radius-2);
+		background-color: var(--stone-2);
+		color: var(--stone-11);
+		text-decoration: none;
+		transition: background-color 0.2s ease;
+	}
+
+	.tag-filter a:hover,
+	.tag-filter a.active {
+		background-color: var(--stone-4);
+	}
+
+	/* Hide posts when filtering */
+	.post.hidden {
+		display: none;
 	}
 </style>
