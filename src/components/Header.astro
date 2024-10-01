@@ -25,3 +25,35 @@ import HeaderLink from "./HeaderLink.astro";
 		>
 	</header>
 </div>
+
+<style>
+	.logo {
+		width: var(--size-10);
+		img {
+			width: 100%;
+		}
+	}
+
+	nav {
+		display: flex;
+		flex-direction: row;
+		align-items: bottom;
+	}
+
+	nav h4 {
+		text-transform: capitalize;
+		width: fit-content;
+		display: inline;
+		margin-right: var(--size-4);
+	}
+
+	nav a {
+		margin-right: var(--size-4);
+		color: var(--stone-9);
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		color: var(--stone-8);
+	}
+</style>

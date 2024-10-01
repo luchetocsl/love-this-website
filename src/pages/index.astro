@@ -8,19 +8,20 @@ const posts = (await getCollection("blog")).sort(
 ---
 
 <BaseLayout>
+	<div class='site-summary'>
+		<h2>
+			This is a collection of websites I believe are doing their job and
+			looking good doing so.
+		</h2>
+		<a
+			data-tally-open='mJp7ko'
+			data-tally-emoji-text='👋'
+			data-tally-emoji-animation='wave'
+			class='button'>Submit a website</a
+		>
+	</div>
+
 	<section class='index'>
-		<div class='site-summary'>
-			<h2>
-				This is a collection of websites I believe are doing their job
-				and looking good doing so.
-			</h2>
-			<a
-				data-tally-open='mJp7ko'
-				data-tally-emoji-text='👋'
-				data-tally-emoji-animation='wave'
-				class='button'>Submit a website</a
-			>
-		</div>
 		{
 			posts.map((post) => (
 				<div class='post'>
@@ -47,3 +48,51 @@ const posts = (await getCollection("blog")).sort(
 		}
 	</section>
 </BaseLayout>
+
+<style>
+	.site-summary {
+		margin-bottom: var(--size-10);
+		max-width: var(--size-content-3);
+		h2 {
+			font-weight: 400;
+		}
+	}
+
+	section.index {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: var(--size-10);
+	}
+
+	.preview {
+		width: 100%;
+		aspect-ratio: var(--ratio-widescreen);
+		overflow: hidden;
+		border-radius: var(--radius-2);
+		box-shadow: var(--shadow-2);
+	}
+
+	.secondary-details {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: flex-start;
+	}
+
+	.secondary-details .description {
+		width: var(--size-14);
+		color: var(--stone-9);
+	}
+
+	@media screen and (max-width: 70rem) {
+		section.index {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media screen and (max-width: 40rem) {
+		section.index {
+			grid-template-columns: repeat(1, minmax(0, 1fr));
+		}
+	}
+</style>

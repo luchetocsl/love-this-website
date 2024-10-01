@@ -1,42 +1,13 @@
 @font-face {
-	font-family: "SwedenSans";
-	src: url("/fonts/SwedenSansBold.woff2") format("woff2"),
-		/* Modern Browsers */ url("/fonts/SwedenSansBold.otf")
-			format("opentype"); /* Safari, Android, iOS */
+	font-family: "Work Sans Variable";
 	font-style: normal;
-	font-weight: bold;
-	text-rendering: optimizeLegibility;
-}
-
-@font-face {
-	font-family: "SwedenSans";
-	src: url("/fonts/SwedenSansBook.woff2") format("woff2"),
-		/* Modern Browsers */ url("/fonts/SwedenSansBook.otf")
-			format("opentype"); /* Safari, Android, iOS */
-	font-style: normal;
-	font-weight: 400;
-	text-rendering: optimizeLegibility;
-}
-
-@font-face {
-	font-family: "SwedenSans";
-	src: url("/fonts/SwedenSansRegular.woff2") format("woff2"),
-		/* Modern Browsers */ url("/fonts/SwedenSansRegular.otf")
-			format("opentype"); /* Safari, Android, iOS */
-	font-style: normal;
-	font-weight: 500;
-	text-rendering: optimizeLegibility;
-}
-
-@font-face {
-	font-family: "SwedenSans";
-	src: url("/fonts/SwedenSansSemiBold.woff2") format("woff2"),
-		/* Modern Browsers */ url("/fonts/SwedenSansSemiBold.otf")
-			format("opentype"); /* Safari, Android, iOS */
-	font-style: normal;
-	font-weight: 600;
-	text-rendering: optimizeLegibility;
-	font-size: 14px;
+	font-display: swap;
+	font-weight: 100 900;
+	src: url(https://cdn.jsdelivr.net/fontsource/fonts/work-sans:vf@latest/latin-wght-normal.woff2)
+		format("woff2-variations");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+		U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122,
+		U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 *,
@@ -48,16 +19,17 @@ body {
 	background-color: var(--stone-1);
 	font-size: var(--font-size-1);
 	color: var(--stone-10);
-	font-family: "SwedenSans";
+	font-family: "Work Sans Variable";
 	font-weight: 400;
 	line-height: var(--font-lineheight-3);
+	padding: var(--size-5);
 }
 
 .wrapper,
 main {
 	max-width: 91rem;
 	margin: 0 auto;
-	padding: var(--size-2);
+	padding: var(--size-);
 }
 
 h4 {
@@ -81,7 +53,7 @@ a.lucheto {
 }
 
 p.number {
-	color: var(--stone-6);
+	color: var(--stone-9);
 	margin-right: var(--size-2);
 }
 
@@ -93,25 +65,10 @@ header {
 	margin-bottom: var(--size-9);
 }
 
-nav h4 {
-	margin: 0 0 var(--font-size-1) 0;
-	text-transform: capitalize;
-}
-
-nav a {
-	margin-right: var(--size-4);
-	color: var(--stone-6);
-	text-decoration: none;
-}
-
-nav a:hover {
-	color: var(--stone-8);
-}
-
 a.button {
 	color: var(--stone-1);
 	background-color: var(--stone-10);
-	border-radius: var(--radius-2);
+	border-radius: var(--radius-4);
 	padding: var(--size-2) var(--size-3);
 	text-decoration: none;
 }
@@ -120,26 +77,8 @@ a.button {
 	background-color: var(--stone-12);
 }
 
-section.index {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: var(--size-4);
-}
-
 .internal-links a {
 	margin: 0 var(--size-2) 0 0;
-}
-
-.preview {
-	width: 100%;
-	aspect-ratio: var(--ratio-widescreen);
-	overflow: hidden;
-	border-radius: var(--radius-2);
-	border: var(--border-size-1) var(--stone-3) solid;
-}
-
-.site-summary {
-	padding: var(--size-4);
 }
 
 .main-details {
@@ -147,18 +86,6 @@ section.index {
 	flex-direction: row;
 	justify-content: space-between;
 	align-items: center;
-}
-
-.secondary-details {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: flex-start;
-}
-
-.secondary-details .description {
-	width: 60%;
-	color: var(--stone-6);
 }
 
 /* Blog Posts */
@@ -185,7 +112,7 @@ section.index {
 
 .content .description {
 	text-align: center;
-	color: var(--stone-6);
+	color: var(--stone-9);
 }
 
 .content img {
@@ -209,7 +136,7 @@ section.index {
 
 .date {
 	text-align: center;
-	color: var(--stone-6);
+	color: var(--stone-9);
 }
 
 h1.blogpost-title {
