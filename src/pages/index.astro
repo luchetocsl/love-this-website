@@ -26,10 +26,10 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))];
 
 	<!-- Tag Filter -->
 	<div class='tag-filter'>
-		<a href='/' class='tag-link' data-tag=''>All</a>
+		<a href={import.meta.env.BASE_URL} class='tag-link' data-tag=''>All</a>
 		{
 			allTags.map((tag) => (
-				<a href={`/?tag=${tag}`} class='tag-link' data-tag={tag}>
+				<a href={`${import.meta.env.BASE_URL}?tag=${tag}`} class='tag-link' data-tag={tag}>
 					{tag}
 				</a>
 			))
@@ -41,7 +41,7 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))];
 		{
 			sortedPosts.map((post) => (
 				<div class='post' data-tags={post.data.tags?.join(",")}>
-					<a href={`/blog/${post.slug}/`}>
+					<a href={`${import.meta.env.BASE_URL}blog/${post.slug}/`}>
 						<img
 							class='preview'
 							src={post.data.heroImage}
@@ -98,7 +98,7 @@ const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))];
 			link.addEventListener("click", (e) => {
 				e.preventDefault();
 				const tag = e.currentTarget.dataset.tag;
-				history.pushState(null, "", tag ? `?tag=${tag}` : "/");
+				history.pushState(null, "", tag ? `?tag=${tag}` : import.meta.env.BASE_URL);
 				filterPosts(tag);
 			});
 		});

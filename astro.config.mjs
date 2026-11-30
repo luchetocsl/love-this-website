@@ -6,9 +6,10 @@ import markdoc from "@astrojs/markdoc";
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://lovethisweb.site",
+	// Served from GitHub Pages under /love-this-website/
+	site: "https://luchetocsl.github.io",
+	base: "/love-this-website/",
 	integrations: [mdx(), sitemap({}), react(), markdoc()],
-	output: "hybrid",
 
 	image: {
 		service: passthroughImageService(),
